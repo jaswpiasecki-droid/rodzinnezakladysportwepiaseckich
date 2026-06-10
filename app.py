@@ -209,6 +209,15 @@ def matches():
 @app.route('/match/<int:match_id>/bet', methods=['GET', 'POST'])
 @login_required
 def match_bet(match_id):
+    if match.is_finished:
+        flash("Nie można edytować typu po zakończeniu meczu.", "danger")
+        return redirect(url_for('matches'))
+
+    if datetime.utcnow() >= match.start_time:
+        flash("Nie można obstawiać po rozpoczęciu meczu.", "warning")
+        return redirect(url_for('matches'))
+
+
     match = Match.query.get_or_404(match_id)
 
     if match.is_started:
