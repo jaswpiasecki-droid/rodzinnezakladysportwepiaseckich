@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin – użytkownicy</h2>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Login</th>
+        <th>Admin</th>
+        <th>Akcje</th>
+    </tr>
+    {% for u in users %}
+    <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ 'tak' if u.is_admin else 'nie' }}</td>
+        <td>
+            <form method="post" style="display:inline">
+                <input type="hidden" name="user_id" value="{{ u.id }}">
+                <input type="hidden" name="action" value="toggle_admin">
+                <button type="submit">Przełącz admin</button>
+            </form>
+            <form method="post" style="display:inline">
+                <input type="hidden" name="user_id" value="{{ u.id }}">
+                <input type="hidden" name="action" value="delete">
+                <button type="submit">Usuń</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

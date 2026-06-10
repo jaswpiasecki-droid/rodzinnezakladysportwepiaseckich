@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Admin – mecze</h2>
+
+<h3>Dodaj mecz</h3>
+<form method="post">
+    <input type="hidden" name="form_type" value="create">
+    <label>Gospodarze:
+        <input type="text" name="home_team">
+    </label><br>
+    <label>Goście:
+        <input type="text" name="away_team">
+    </label><br>
+    <label>Start (RRRR-MM-DD GG:MM, UTC):
+        <input type="text" name="start_time">
+    </label><br>
+    <button type="submit">Dodaj</button>
+</form>
+
+<h3>Lista meczów</h3>
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Mecz</th>
+        <th>Start</th>
+        <th>Wynik</th>
+        <th>Ustaw wynik</th>
+    </tr>
+    {% for m in matches %}
+    <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.home_team }} - {{ m.away_team }}</td>
+        <td>{{ m.start_time }}</td>
+        <td>
+            {% if m.is_finished %}
+                {{ m.home_score }} : {{ m.away_score }}
+            {% else %}
+                -
+            {% endif %}
+        </td>
+        <td>
+            <form method="post">
+                <input type="hidden" name="form_type" value="result">
+                <input type="hidden" name="match_id" value="{{ m.id }}">
+                <input type="number" name="home_score" placeholder="gosp">
+                <input type="number" name="away_score" placeholder="goście">
+                <button type="submit">Zapisz wynik</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

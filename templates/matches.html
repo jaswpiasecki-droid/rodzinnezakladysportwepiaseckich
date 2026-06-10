@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Wszystkie mecze</h2>
+<table>
+    <tr>
+        <th>Mecz</th>
+        <th>Start</th>
+        <th>Twój typ</th>
+        <th>Punkty</th>
+        <th>Akcja</th>
+    </tr>
+    {% for m in matches %}
+    {% set bet = user_bets.get(m.id) %}
+    <tr>
+        <td>{{ m.home_team }} - {{ m.away_team }}</td>
+        <td>{{ m.start_time }}</td>
+        <td>
+            {% if bet %}
+                {{ bet.pred_home }} : {{ bet.pred_away }}
+            {% else %}
+                brak
+            {% endif %}
+        </td>
+        <td>
+            {% if bet and bet.points is not none %}
+                {{ bet.points }}
+            {% else %}
+                -
+            {% endif %}
+        </td>
+        <td>
+            {% if not m.is_started %}
+                <a href="{{ url_for('match_bet', match_id=m.id) }}">Obstaw / zmień</a>
+            {% else %}
+                rozpoczęty
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+<head>
+    <meta charset="utf-8">
+    <title>Rodzinne zakłady</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+    {% if current_user.is_authenticated %}
+        <a href="{{ url_for('index') }}">Start</a>
+        <a href="{{ url_for('matches') }}">Mecze</a>
+        <a href="{{ url_for('ranking') }}">Ranking</a>
+        <a href="{{ url_for('profile') }}">Profil</a>
+        {% if current_user.is_admin %}
+            <a href="{{ url_for('admin_users') }}">Admin: użytkownicy</a>
+            <a href="{{ url_for('admin_matches') }}">Admin: mecze</a>
+        {% endif %}
+        <a href="{{ url_for('logout') }}">Wyloguj</a>
+    {% else %}
+        <a href="{{ url_for('login') }}">Logowanie</a>
+        <a href="{{ url_for('register') }}">Rejestracja</a>
+    {% endif %}
+</nav>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul class="flashes">
+      {% for category, message in messages %}
+        <li class="{{ category }}">{{ message }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Obstaw mecz: {{ match.home_team }} - {{ match.away_team }}</h2>
+<form method="post">
+    <label>Gole gospodarzy:
+        <input type="number" name="pred_home" value="{{ bet.pred_home if bet else '' }}">
+    </label><br>
+    <label>Gole gości:
+        <input type="number" name="pred_away" value="{{ bet.pred_away if bet else '' }}">
+    </label><br>
+    <button type="submit">Zapisz typ</button>
+</form>
+{% endblock %}

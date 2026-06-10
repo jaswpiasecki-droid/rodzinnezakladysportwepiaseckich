@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Logowanie</h2>
+<form method="post">
+    <label>Login:
+        <input type="text" name="username">
+    </label><br>
+    <label>Hasło:
+        <input type="password" name="password">
+    </label><br>
+    <button type="submit">Zaloguj</button>
+</form>
+<p>Nie masz konta? <a href="{{ url_for('register') }}">Zarejestruj się</a></p>
+{% endblock %}
+

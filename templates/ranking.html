@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Ranking graczy</h2>
+<table>
+    <tr>
+        <th>Miejsce</th>
+        <th>Użytkownik</th>
+        <th>Punkty</th>
+    </tr>
+    {% for u in ranking %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ u.username }}{% if u.is_admin %} (admin){% endif %}</td>
+        <td>{{ u.total_points() }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

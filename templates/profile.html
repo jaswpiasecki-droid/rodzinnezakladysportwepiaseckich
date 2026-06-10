@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Profil: {{ user.username }}</h2>
+<p>Twoje punkty: {{ user.total_points() }}</p>
+
+<h3>Zmień hasło</h3>
+<form method="post">
+    <label>Stare hasło:
+        <input type="password" name="old_password">
+    </label><br>
+    <label>Nowe hasło:
+        <input type="password" name="new_password">
+    </label><br>
+    <button type="submit">Zmień hasło</button>
+</form>
+{% endblock %}
