@@ -216,10 +216,6 @@ def match_bet(match_id):
         flash("Nie można edytować typu po zakończeniu meczu.", "danger")
         return redirect(url_for('matches'))
 
-    if datetime.utcnow() >= match.start_time:
-        flash("Nie można obstawiać po rozpoczęciu meczu.", "warning")
-        return redirect(url_for('matches'))
-
     if match.is_started:
         flash("Nie można obstawiać po rozpoczęciu meczu.", "warning")
         return redirect(url_for('matches'))
