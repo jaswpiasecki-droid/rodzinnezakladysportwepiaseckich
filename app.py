@@ -16,7 +16,7 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'super-tajny-klucz-zmien-mnie'
-app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("postgresql://rodzinne_zaklady_db_user:BPsC27cdYgcbNx67hgKDi2rbbpLQBce7@dpg-d8lc668jo6nc73d5gllg-a/rodzinne_zaklady_db")
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("postgresql://rodzinne_zaklady_db_user:BPsC27cdYgcbNx67hgKDi2rbbpLQBce7@dpg-d8lc668jo6nc73d5gllg-a.ohio-postgres.render.com/rodzinne_zaklady_db")
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
