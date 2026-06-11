@@ -16,7 +16,7 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'super-tajny-klucz-zmien-mnie'
-app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("postgresql://rodzinne_zaklady_db_user:BPsC27cdYgcbNx67hgKDi2rbbpLQBce7@dpg-d8lc668jo6nc73d5gllg-a.ohio-postgres.render.com/rodzinne_zaklady_db")
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("DATABASE_URL")
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
@@ -210,7 +210,7 @@ def matches():
 @login_required
 def match_bet(match_id):
 
-    match = Match.query.get_or_404(match_id)
+    match = Match.query.get_or_404(match_id)   # ← MUSI BYĆ NA SAMEJ GÓRZE
 
     if match.is_finished:
         flash("Nie można edytować typu po zakończeniu meczu.", "danger")
@@ -247,7 +247,6 @@ def match_bet(match_id):
         return redirect(url_for('matches'))
 
     return render_template('match_bet.html', match=match, bet=bet)
-
 
 @app.route('/ranking')
 @login_required
