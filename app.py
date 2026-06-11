@@ -16,7 +16,7 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'super-tajny-klucz-zmien-mnie'
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(BASE_DIR, 'bets.db')
+app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("postgresql://rodzinne_zaklady_db_user:BPsC27cdYgcbNx67hgKDi2rbbpLQBce7@dpg-d8lc668jo6nc73d5gllg-a/rodzinne_zaklady_db")
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
@@ -209,6 +209,9 @@ def matches():
 @app.route('/match/<int:match_id>/bet', methods=['GET', 'POST'])
 @login_required
 def match_bet(match_id):
+
+    match = Match.query.get_or_404(match_id)
+
     if match.is_finished:
         flash("Nie można edytować typu po zakończeniu meczu.", "danger")
         return redirect(url_for('matches'))
@@ -216,9 +219,6 @@ def match_bet(match_id):
     if datetime.utcnow() >= match.start_time:
         flash("Nie można obstawiać po rozpoczęciu meczu.", "warning")
         return redirect(url_for('matches'))
-
-
-    match = Match.query.get_or_404(match_id)
 
     if match.is_started:
         flash("Nie można obstawiać po rozpoczęciu meczu.", "warning")
